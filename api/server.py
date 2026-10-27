@@ -19,6 +19,9 @@ from api.schemas import (
     GuardInfo,
     ModelInfo,
     ModelsResponse,
+    PreventFitRequest,
+    PreventRequest,
+    PreventResponse,
     StreamDoneMessage,
     StreamErrorMessage,
     StreamTokenMessage,
@@ -188,6 +191,13 @@ def _load_calibrator(slug: str, suffix: str = "") -> Optional[Any]:
 def get_extractor_and_probe(model_name: str) -> tuple[ActivationExtractor, AffectProbe, dict[str, Any]]:
     _prepare_model(model_name)
     if model_name not in _registry:
+        if model_name not in LAYER_CONFIG:
+            try:
+                from core.prevention.hf_registry import ensure_hf_model_config
+
+                ensure_hf_model_config(model_name)
+            except Exception as exc:  # noqa: BLE001
+                raise HTTPException(status_code=400, detail=f"unknown_model:{model_name}:{exc}") from exc
         if model_name not in LAYER_CONFIG:
             raise HTTPException(status_code=400, detail=f"unknown_model:{model_name}")
         _evict_other_models(model_name)
@@ -542,6 +552,122 @@ async def generate(req: GenerateRequest):
         intervention_mode=req.intervention_mode,
         model_name=req.model,
     )
+    # Prevention plane: L0 always-on; CORRECT via L0→L2→L1 when correct_shipping + fitted φ.
+    try:
+        from core.prevention.claim_sheet import load_claim_sheet
+        from core.prevention.contract import PreventionMode, client_may_request_mode
+        from core.prevention.generate_prevented import (
+            ensure_correct_shipping_from_sheet,
+            generate_prevented,
+        )
+        from core.prevention.hub import get_hub
+
+        served = "".join(t.token_text for t in readouts)
+        mode = client_may_request_mode(req.prevention_mode)
+        pack = getattr(req, "prevention_pack", None) or "grounded"
+        evid = list(req.prevention_evidence or [])
+        grounded = bool(getattr(req, "prevention_grounded", True))
+        require_ev = bool(getattr(req, "prevention_require_evidence", True))
+        ensure_correct_shipping_from_sheet()
+        sheet = load_claim_sheet()
+        if require_ev and grounded and not evid and not (req.prevention_allowlist or []):
+            from core.prevention.l0_constrain import structured_grounded_refuse
+
+            refuse = structured_grounded_refuse("l0_grounded_empty_evidence")
+            prevention = {
+                "mode_requested": req.prevention_mode,
+                "mode_effective": mode.value,
+                "l0_abstain": True,
+                "l0_reason": "l0_grounded_empty_evidence",
+                "pack_id": pack,
+                "evidence_digest": "",
+                "matched_count": 0,
+                "shipping_claim": bool(sheet.shipping_claim),
+                "l0_product_ready": bool(sheet.l0_product_ready),
+                "hypernet_eligible": bool(sheet.hypernet_eligible),
+                "correct_shipping": bool(sheet.correct_shipping),
+                "served_text": refuse,
+                "refuse_message": refuse,
+            }
+        elif (
+            req.prevention_mode.strip().lower() == "correct"
+            and sheet.correct_shipping
+            and evid
+        ):
+            # White-box CORRECT ladder (re-generate under pipeline when extractor available).
+            gp = generate_prevented(
+                model=extractor.model,
+                tokenizer=extractor.tokenizer,
+                prompt=req.prompt,
+                evidence=evid,
+                model_id=req.model,
+                device=str(next(extractor.model.parameters()).device),
+                max_new_tokens=req.max_new_tokens,
+                pack_id=pack,
+                allowlist=list(req.prevention_allowlist or []),
+                mode="correct",
+                extractor=extractor,
+            )
+            prevention = {
+                "mode_requested": req.prevention_mode,
+                "mode_effective": "correct" if gp.get("correct_applied") else gp.get("mode"),
+                "l0_abstain": bool(gp.get("abstain")),
+                "l0_reason": gp.get("reason"),
+                "pack_id": pack,
+                "shipping_claim": bool(sheet.shipping_claim),
+                "l0_product_ready": bool(sheet.l0_product_ready),
+                "hypernet_eligible": bool(sheet.hypernet_eligible),
+                "correct_shipping": bool(sheet.correct_shipping),
+                "correct_applied": bool(gp.get("correct_applied")),
+                "rung": gp.get("rung"),
+                "served_text": gp.get("text"),
+                "receipt": gp.get("receipt"),
+                "events": gp.get("events") or [],
+            }
+            if gp.get("abstain"):
+                prevention["refuse_message"] = gp.get("text")
+            # Prefer ladder text for response summary token join is already done;
+            # expose served_text for clients.
+        else:
+            hub = get_hub()
+            hub.ensure(req.model, auto_fit=False)
+            out = hub.check(
+                req.model,
+                served,
+                evidence=evid,
+                pack_id=pack,
+                allowlist=list(req.prevention_allowlist or []),
+                grounded=grounded,
+            )
+            prevention = {
+                "mode_requested": req.prevention_mode,
+                "mode_effective": mode.value,
+                "l0_abstain": bool(out["abstain"]),
+                "l0_reason": out["reason"],
+                "pack_id": out["pack_id"],
+                "evidence_digest": out.get("evidence_digest") or "",
+                "matched_count": int(out.get("matched_count") or 0),
+                "shipping_claim": bool(out.get("shipping_claim")),
+                "l0_product_ready": bool(out.get("l0_product_ready")),
+                "hypernet_eligible": bool(out.get("hypernet_eligible")),
+                "correct_shipping": bool(sheet.correct_shipping),
+                "served_text": out["display_text"] if out["abstain"] else served,
+            }
+            if out["abstain"] and req.prevention_mode in ("abstain", "observe"):
+                prevention["refuse_message"] = out["display_text"]
+            if mode == PreventionMode.SHADOW:
+                from core.prevention.shadow_delta import shadow_hypernet_z
+
+                prevention["shadow"] = shadow_hypernet_z(
+                    req.model, completion=served, evidence=evid
+                )
+                prevention["shadow"]["advise"] = out.get("hypernet_advise")
+            if req.prevention_mode.strip().lower() == "correct" and not sheet.correct_shipping:
+                prevention["correct_blocked"] = True
+                prevention["note"] = "CORRECT requires correct_shipping (G4) + fitted hypernet"
+        summary["prevention"] = prevention
+    except Exception as exc:  # pragma: no cover — never break generate on prevention
+        summary["prevention"] = {"error": str(exc), "shipping_claim": False}
     return GenerateResponse(
         model=req.model,
         prompt=req.prompt,
@@ -549,6 +675,98 @@ async def generate(req: GenerateRequest):
         suppression_events=suppression_events,
         summary=summary,
     )
+
+
+@app.post("/prevent", response_model=PreventResponse, dependencies=[Depends(_require_api_key_header)])
+async def prevent_check(req: PreventRequest):
+    """Post-generate evidence check for HF / Ollama / llama.cpp completion strings."""
+    from core.prevention.claim_sheet import load_claim_sheet
+    from core.prevention.facade import PreventionUX
+    from core.prevention.hub import get_hub
+
+    evid = list(req.evidence or [])
+    grounded = bool(req.grounded)
+    if bool(req.require_evidence) and grounded and not evid and not (req.allowlist or []):
+        from core.prevention.l0_constrain import structured_grounded_refuse
+
+        refuse = structured_grounded_refuse("l0_grounded_empty_evidence")
+        sheet = load_claim_sheet()
+        return PreventResponse(
+            display_text=refuse,
+            abstain=True,
+            reason="l0_grounded_empty_evidence",
+            pack_id=req.pack,
+            shipping_claim=bool(sheet.shipping_claim),
+            evidence_digest="",
+            matched_count=0,
+        )
+
+    if req.model:
+        hub = get_hub()
+        hub.ensure(req.model, auto_fit=False)
+        out = hub.check(
+            req.model,
+            req.text,
+            evidence=evid,
+            pack_id=req.pack,
+            allowlist=list(req.allowlist or []),
+            long_context=req.long_context,
+            schema=req.schema_obj,
+            grounded=grounded,
+        )
+        return PreventResponse(
+            display_text=out["display_text"],
+            abstain=bool(out["abstain"]),
+            reason=str(out["reason"]),
+            pack_id=str(out["pack_id"]),
+            shipping_claim=bool(out.get("shipping_claim")),
+            evidence_digest=str(out.get("evidence_digest") or ""),
+            matched_count=int(out.get("matched_count") or 0),
+        )
+
+    result = PreventionUX().check(
+        req.text,
+        pack_id=req.pack,
+        evidence=evid,
+        allowlist=list(req.allowlist or []),
+        schema=req.schema_obj,
+        grounded=grounded,
+        long_context=req.long_context,
+        use_eval_markers=False,
+    )
+    sheet = load_claim_sheet()
+    return PreventResponse(
+        display_text=result.display_text,
+        abstain=result.abstain,
+        reason=result.reason,
+        pack_id=result.pack_id,
+        shipping_claim=bool(sheet.shipping_claim),
+        evidence_digest=result.evidence_digest,
+        matched_count=len(result.matched),
+    )
+
+
+@app.post("/prevent/fit", dependencies=[Depends(_require_api_key_header)])
+async def prevent_fit(req: PreventFitRequest):
+    """Auto-fit per-model codebook hypernet (shipping_claim stays false)."""
+    from core.prevention.hub import get_hub
+
+    hub = get_hub()
+    slot = hub.ensure(
+        req.model,
+        auto_fit=True,
+        force_fit=req.force,
+        device=req.device,
+        fit_steps=req.steps,
+    )
+    return {"shipping_claim": False, **dict(slot.fit_meta)}
+
+
+@app.get("/prevent/hub", dependencies=[Depends(_require_api_key_header)])
+async def prevent_hub_status():
+    from core.prevention.hub import get_hub
+
+    return get_hub().status()
 
 
 @app.websocket("/ws/generate")
