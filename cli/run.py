@@ -62,6 +62,59 @@ def main(argv: Optional[List[str]] = None) -> None:
     zoo_p.add_argument("--tier", default="cpu", choices=["cpu", "large", "all"])
     zoo_p.add_argument("--text-only", action="store_true")
 
+    prevent_p = sub.add_parser(
+        "prevent",
+        help="Evidence-bound prevention (L0 guard; HF CORRECT when correct_shipping)",
+    )
+    prevent_sub = prevent_p.add_subparsers(dest="prevent_cmd", required=True)
+    pcheck = prevent_sub.add_parser("check", help="Check completion text vs evidence → display_text")
+    pcheck.add_argument("--text", required=True)
+    pcheck.add_argument("--evidence", action="append", default=[])
+    pcheck.add_argument("--evidence-file", default=None)
+    pcheck.add_argument("--allow", action="append", default=[])
+    pcheck.add_argument(
+        "--pack",
+        default="grounded",
+        help="grounded|coding|cite|entity|numeric|quote|tool_schema|contradiction",
+    )
+    pcheck.add_argument("--schema-file", default=None)
+    pcheck.add_argument("--ungrounded", action="store_true")
+    pcheck.add_argument("--fail-on-abstain", action="store_true")
+    pcheck.add_argument("--long-context-file", default=None, help="Long context file to compact into evidence")
+    pcheck.add_argument("--model", default=None, help="Optional model id (registers in multi-model hub)")
+
+    pfit = prevent_sub.add_parser("fit", help="Auto-fit codebook hypernet for a HF model (per-model zoo)")
+    pfit.add_argument("--model", required=True)
+    pfit.add_argument("--device", default="cpu")
+    pfit.add_argument("--steps", type=int, default=40)
+    pfit.add_argument("--force", action="store_true")
+
+    phub = prevent_sub.add_parser("hub-status", help="Show multi-model prevention hub status")
+    phub_fit = prevent_sub.add_parser("hub-fit", help="Fit hypernet for several models (concurrent)")
+    phub_fit.add_argument("--models", nargs="+", required=True)
+    phub_fit.add_argument("--device", default="cpu")
+    phub_fit.add_argument("--steps", type=int, default=30)
+    phub_fit.add_argument("--force", action="store_true")
+    phub_fit.add_argument("--parallel", action="store_true", default=True)
+    phub_fit.add_argument("--no-parallel", action="store_false", dest="parallel")
+    phub_fit.add_argument("--max-workers", type=int, default=2)
+
+    pgen = prevent_sub.add_parser(
+        "generate",
+        help="White-box HF L0→L2→L1 generate (server-gated correct_shipping)",
+    )
+    pgen.add_argument("--model", required=True)
+    pgen.add_argument("--prompt", required=True)
+    pgen.add_argument("--evidence", action="append", default=[])
+    pgen.add_argument("--evidence-file", default=None)
+    pgen.add_argument("--allow", action="append", default=[])
+    pgen.add_argument("--pack", default="coding")
+    pgen.add_argument("--device", default="cpu")
+    pgen.add_argument("--max-new-tokens", type=int, default=64)
+    pgen.add_argument("--mode", default="correct", choices=["correct", "observe", "abstain"])
+
+    unlock = prevent_sub.add_parser("unlock-g4", help="Record G4 from science sheet if eligible")
+
     args = parser.parse_args(argv)
 
     if args.cmd == "api":
@@ -161,6 +214,129 @@ def main(argv: Optional[List[str]] = None) -> None:
         if args.text_only:
             cmd.append("--text-only")
         raise SystemExit(subprocess.call(cmd))
+    elif args.cmd == "prevent":
+        import json
+        import sys
+
+        from core.prevention.facade import PreventionUX
+        from core.prevention.hub import get_hub
+
+        if args.prevent_cmd == "check":
+            evid: List[str] = list(args.evidence or [])
+            if args.evidence_file:
+                evid.extend(Path(args.evidence_file).read_text(encoding="utf-8").splitlines())
+            long_ctx = None
+            if args.long_context_file:
+                long_ctx = Path(args.long_context_file).read_text(encoding="utf-8")
+            schema = None
+            if args.schema_file:
+                schema = json.loads(Path(args.schema_file).read_text(encoding="utf-8"))
+            if args.model:
+                hub = get_hub()
+                hub.ensure(args.model, auto_fit=False)
+                out = hub.check(
+                    args.model,
+                    args.text,
+                    evidence=evid,
+                    pack_id=args.pack,
+                    allowlist=list(args.allow or []),
+                    long_context=long_ctx,
+                    schema=schema,
+                    grounded=not args.ungrounded,
+                )
+                print(json.dumps(out, indent=2))
+                raise SystemExit(1 if out.get("abstain") and args.fail_on_abstain else 0)
+            result = PreventionUX().check(
+                args.text,
+                pack_id=args.pack,
+                evidence=evid,
+                allowlist=list(args.allow or []),
+                schema=schema,
+                grounded=not args.ungrounded,
+                long_context=long_ctx,
+                use_eval_markers=False,
+            )
+            print(json.dumps(result.to_dict(), indent=2))
+            raise SystemExit(1 if result.abstain and args.fail_on_abstain else 0)
+        if args.prevent_cmd == "fit":
+            from core.prevention.auto_fit import auto_fit_hypernet
+
+            fit = auto_fit_hypernet(
+                args.model, device=args.device, steps=args.steps, force=args.force
+            )
+            print(json.dumps(fit.to_dict(), indent=2))
+            raise SystemExit(0 if fit.status in ("fitted", "cached") else 1)
+        if args.prevent_cmd == "hub-status":
+            print(json.dumps(get_hub().status(), indent=2))
+            raise SystemExit(0)
+        if args.prevent_cmd == "hub-fit":
+            hub = get_hub()
+            results = hub.fit_all(
+                args.models,
+                device=args.device,
+                steps=args.steps,
+                force=args.force,
+                parallel=bool(args.parallel),
+                max_workers=int(args.max_workers),
+            )
+            print(json.dumps({"shipping_claim": False, "results": results}, indent=2))
+            raise SystemExit(0)
+        if args.prevent_cmd == "unlock-g4":
+            from core.prevention.generate_prevented import ensure_correct_shipping_from_sheet
+            from core.prevention.claim_sheet import load_claim_sheet
+
+            out = ensure_correct_shipping_from_sheet()
+            sheet = load_claim_sheet()
+            print(
+                json.dumps(
+                    {
+                        **out,
+                        "correct_shipping": sheet.correct_shipping,
+                        "user_visible_correct": sheet.user_visible_correct,
+                        "deltaw_tnnls_ready": sheet.deltaw_tnnls_ready,
+                    },
+                    indent=2,
+                )
+            )
+            raise SystemExit(0 if sheet.correct_shipping else 1)
+        if args.prevent_cmd == "generate":
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+
+            from core.prevention.generate_prevented import generate_prevented
+            from core.extractor import ActivationExtractor
+
+            evid = list(args.evidence or [])
+            if args.evidence_file:
+                evid.extend(Path(args.evidence_file).read_text(encoding="utf-8").splitlines())
+            device = args.device
+            if device.startswith("cuda") and not torch.cuda.is_available():
+                device = "cpu"
+            tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+            if tok.pad_token is None:
+                tok.pad_token = tok.eos_token
+            model = AutoModelForCausalLM.from_pretrained(args.model, trust_remote_code=True).to(device)
+            model.eval()
+            try:
+                extractor = ActivationExtractor(args.model)
+            except Exception:
+                extractor = None
+            out = generate_prevented(
+                model=model,
+                tokenizer=tok,
+                prompt=args.prompt,
+                evidence=evid,
+                model_id=args.model,
+                device=device,
+                max_new_tokens=args.max_new_tokens,
+                pack_id=args.pack,
+                allowlist=list(args.allow or []),
+                mode=args.mode,
+                extractor=extractor,
+            )
+            print(json.dumps(out, indent=2, default=str))
+            raise SystemExit(1 if out.get("abstain") else 0)
+        raise SystemExit(f"unknown prevent cmd: {args.prevent_cmd}")
 
 
 if __name__ == "__main__":
