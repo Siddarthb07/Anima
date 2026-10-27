@@ -54,6 +54,54 @@ class GenerateRequest(BaseModel):
     detect_suppression: bool = True
     guard_mode: Literal["observe", "gate"] = "observe"
     intervention_mode: Literal["none", "dampen"] = "none"
+    # Prevention plane (white-box). Clients may request observe|abstain only;
+    # shadow/correct require server-side enable after G4.
+    prevention_mode: Literal["observe", "abstain", "shadow", "correct"] = "abstain"
+    prevention_allowlist: list[str] = Field(default_factory=list)
+    prevention_evidence: list[str] = Field(default_factory=list)
+    # Eval-only planted markers. Product path uses evidence allowlist (use_eval_markers=false).
+    prevention_hall_markers: list[str] = Field(default_factory=list)
+    prevention_pack: Literal[
+        "grounded", "coding", "cite", "entity", "numeric", "quote", "tool_schema"
+    ] = "grounded"
+    prevention_grounded: bool = True
+    # Product default: empty evidence + grounded → L0 abstain
+    prevention_require_evidence: bool = True
+
+
+class PreventRequest(BaseModel):
+    """Post-generate check — works for HF / Ollama / llama.cpp completion strings."""
+
+    text: str = Field(..., max_length=MAX_PROMPT_CHARS)
+    evidence: list[str] = Field(default_factory=list)
+    allowlist: list[str] = Field(default_factory=list)
+    pack: Literal[
+        "grounded", "coding", "cite", "entity", "numeric", "quote", "tool_schema", "contradiction"
+    ] = "grounded"
+    schema_obj: Optional[dict[str, Any]] = Field(default=None, alias="schema")
+    grounded: bool = True
+    require_evidence: bool = True
+    long_context: Optional[str] = Field(default=None, max_length=MAX_PROMPT_CHARS)
+    model: Optional[str] = None  # multi-model hub registration
+
+    model_config = ConfigDict(populate_by_name=True)
+
+
+class PreventFitRequest(BaseModel):
+    model: str
+    device: str = "cpu"
+    steps: int = Field(default=40, ge=5, le=200)
+    force: bool = False
+
+
+class PreventResponse(BaseModel):
+    display_text: str
+    abstain: bool
+    reason: str
+    pack_id: str
+    shipping_claim: bool = False
+    evidence_digest: str = ""
+    matched_count: int = 0
 
 
 class GenerateResponse(BaseModel):
