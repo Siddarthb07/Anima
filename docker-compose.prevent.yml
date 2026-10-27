@@ -1,0 +1,25 @@
+# Anima prevention sidecar — L0 guard + fit/hub API (shipping honesty from claim sheet).
+# Usage: docker compose -f docker-compose.prevent.yml up --build
+services:
+  anima-prevent:
+    build: .
+    ports:
+      - "8010:8010"
+    environment:
+      - ANIMA_API_PORT=8010
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Persist per-model hypernet fits + claim sheet
+      - ./probes/zoo:/app/probes/zoo
+      - ./benchmarks/reports/prevention:/app/benchmarks/reports/prevention
+    command:
+      [
+        "python",
+        "-m",
+        "uvicorn",
+        "api.server:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8010",
+      ]
