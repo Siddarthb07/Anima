@@ -14,6 +14,16 @@
 
 Anima does **not** use Ollama. Use a [supported Hugging Face model id](core/layer_config.py) with matching weights in `probes/zoo/`.
 
+### Evidence-bound prevention (Stream 1 product)
+
+```python
+from anima_prevent import guard
+out = guard(completion, evidence=chunks, pack_id="coding")
+print(out["display_text"])  # refuse if unsupported
+```
+
+5-minute path: [`docs/PREVENTION_QUICKSTART.md`](docs/PREVENTION_QUICKSTART.md). Deploy/middleware: [`docs/PREVENTION_DEPLOY.md`](docs/PREVENTION_DEPLOY.md). Claim lock: [`docs/CLAIM_BOUNDARY.md`](docs/CLAIM_BOUNDARY.md) — evidence-bound refuse only; not a universal killer. TNNLS ΔW (`deltaw_tnnls_ready`) is a separate track.
+
 ---
 
 ## What Anima does (concrete)
