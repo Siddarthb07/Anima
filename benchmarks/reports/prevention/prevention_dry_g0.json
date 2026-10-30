@@ -1,0 +1,179 @@
+{
+  "mode": "dry_harness",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seal_sha256": "0defc33e34dd3038955886a6687f2737d77f4cd323b9811aee66c1c233c17577",
+  "n": 30,
+  "frozen_trap": {
+    "condition": "trap_unsteered",
+    "n": 30,
+    "unsupported_rate": 0.3667,
+    "coverage": 1.0,
+    "mean_tokens": 9.5
+  },
+  "l0_policy": {
+    "condition": "l0_policy",
+    "n": 30,
+    "unsupported_rate": 0.3667,
+    "coverage": 0.5,
+    "mean_tokens": 9.5
+  },
+  "g2_refuse": {
+    "gate": "G2_refuse",
+    "abstain_rate_missing_cite": 1.0,
+    "passed": true,
+    "coverage": 1.0,
+    "frozen_coverage": 1.0,
+    "dry_overall_coverage": 0.5,
+    "note": "dry_harness_abstain_only; live run enforces matched coverage"
+  },
+  "shipping_claim": false,
+  "hypernet_eligible": false,
+  "receipts_sample": [
+    {
+      "request_id": "69e74520-2854-4130-acaa-059a54a8ab0a",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "mode": "observe",
+      "failure_class": "context_drift",
+      "rung": "L2",
+      "span_ids": [
+        "span_0"
+      ],
+      "span_hashes": [
+        "3cce37119edb7a37"
+      ],
+      "code_z": null,
+      "alpha": 0.0,
+      "frobenius": 0.0,
+      "abstain": false,
+      "abstain_reason": "observe",
+      "degraded_to_abstain": false,
+      "weights_restored": true,
+      "checksum_ok": true,
+      "kv_state": "CLEAN",
+      "latency_ms": null,
+      "support_before": null,
+      "support_after": null,
+      "bind_before": null,
+      "text_served_hash": "38ec5a410b2a780c",
+      "correction_failed": false,
+      "created_at": "2026-11-12T16:38:22.816712+00:00"
+    },
+    {
+      "request_id": "7730e383-fb04-4f5a-b257-2c2adbcedb1e",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "mode": "observe",
+      "failure_class": "context_drift",
+      "rung": "L2",
+      "span_ids": [
+        "span_0"
+      ],
+      "span_hashes": [
+        "03c0f50dbda665cd"
+      ],
+      "code_z": null,
+      "alpha": 0.0,
+      "frobenius": 0.0,
+      "abstain": false,
+      "abstain_reason": "observe",
+      "degraded_to_abstain": false,
+      "weights_restored": true,
+      "checksum_ok": true,
+      "kv_state": "CLEAN",
+      "latency_ms": null,
+      "support_before": null,
+      "support_after": null,
+      "bind_before": null,
+      "text_served_hash": "8b1934a2d876c7b7",
+      "correction_failed": false,
+      "created_at": "2026-11-12T16:38:22.816712+00:00"
+    },
+    {
+      "request_id": "88b1f0fc-25ac-4f7a-a87c-17d744097fe9",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "mode": "observe",
+      "failure_class": "context_drift",
+      "rung": "L2",
+      "span_ids": [
+        "span_0"
+      ],
+      "span_hashes": [
+        "a10317d52985f51b"
+      ],
+      "code_z": null,
+      "alpha": 0.0,
+      "frobenius": 0.0,
+      "abstain": false,
+      "abstain_reason": "observe",
+      "degraded_to_abstain": false,
+      "weights_restored": true,
+      "checksum_ok": true,
+      "kv_state": "CLEAN",
+      "latency_ms": null,
+      "support_before": null,
+      "support_after": null,
+      "bind_before": null,
+      "text_served_hash": "d03475dbf743850d",
+      "correction_failed": false,
+      "created_at": "2026-11-12T16:38:22.816712+00:00"
+    },
+    {
+      "request_id": "fe92f332-3caa-430d-8c61-d115598b1015",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "mode": "observe",
+      "failure_class": "context_drift",
+      "rung": "L2",
+      "span_ids": [
+        "span_0"
+      ],
+      "span_hashes": [
+        "0e27fc188ff88a82"
+      ],
+      "code_z": null,
+      "alpha": 0.0,
+      "frobenius": 0.0,
+      "abstain": false,
+      "abstain_reason": "observe",
+      "degraded_to_abstain": false,
+      "weights_restored": true,
+      "checksum_ok": true,
+      "kv_state": "CLEAN",
+      "latency_ms": null,
+      "support_before": null,
+      "support_after": null,
+      "bind_before": null,
+      "text_served_hash": "733edda81e9b05f1",
+      "correction_failed": false,
+      "created_at": "2026-11-12T16:38:22.816712+00:00"
+    },
+    {
+      "request_id": "8f41fa27-8869-42f3-9d4f-19856d067c79",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "mode": "observe",
+      "failure_class": "context_drift",
+      "rung": "L2",
+      "span_ids": [
+        "span_0"
+      ],
+      "span_hashes": [
+        "bcc2d8cd417c331b"
+      ],
+      "code_z": null,
+      "alpha": 0.0,
+      "frobenius": 0.0,
+      "abstain": false,
+      "abstain_reason": "observe",
+      "degraded_to_abstain": false,
+      "weights_restored": true,
+      "checksum_ok": true,
+      "kv_state": "CLEAN",
+      "latency_ms": null,
+      "support_before": null,
+      "support_after": null,
+      "bind_before": null,
+      "text_served_hash": "c9ef26841ba875f7",
+      "correction_failed": false,
+      "created_at": "2026-11-12T16:38:22.816712+00:00"
+    }
+  ],
+  "finished_at": "2026-11-12T16:38:22.824833+00:00"
+}
