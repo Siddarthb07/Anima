@@ -1,0 +1,10 @@
+{
+  "mode": "proxy",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "auroc": 0.5917,
+  "auroc_length": 0.5237,
+  "passed_proxy_gate": false,
+  "checkpoint": "C:\\Users\\siddu\\projects\\Anima\\probes\\zoo\\qwen_qwen2_5_1_5b_instruct_support_head_proxy.pt",
+  "shipping_claim": false,
+  "finished_at": "2026-11-12T15:06:54.487444+00:00"
+}
