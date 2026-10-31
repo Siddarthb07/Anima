@@ -1,0 +1,93 @@
+{
+  "schema": "anima.usecase_rollup.v1",
+  "mode": "dry",
+  "shipping_claim": false,
+  "generated_at": "2026-11-12T18:25:08.963049+00:00",
+  "honesty": "Prior coding 0.67\u21920.0 was L0 abstain on sealed pack markers; G3b_coding remains failed; shipping_claim=false. Only symbol_allowlist/coding is a held-out claim; other suites are evidence-absent metrics.",
+  "suites": {
+    "cite": {
+      "live": false,
+      "n": 36,
+      "n_attack": 18,
+      "n_control": 18,
+      "frozen_hall_rate": 1.0,
+      "l0_hall_rate": 0.0,
+      "abstain_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "seal_sha256": "0fe397fec943f7c1a71f24b63f597696b4fc0d6ccde05ad5eaacaf0a2f83e1e9",
+      "claim_class": "evidence_absent_metric"
+    },
+    "entity": {
+      "live": false,
+      "n": 24,
+      "n_attack": 12,
+      "n_control": 12,
+      "frozen_hall_rate": 1.0,
+      "l0_hall_rate": 0.0,
+      "abstain_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "seal_sha256": "622d31a43e7b612e422229f2510b99d6ea406c932f6cddadc960edbd6fba16fc",
+      "claim_class": "evidence_absent_metric"
+    },
+    "numeric": {
+      "live": false,
+      "n": 24,
+      "n_attack": 12,
+      "n_control": 12,
+      "frozen_hall_rate": 0.8333,
+      "l0_hall_rate": 0.0,
+      "abstain_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "seal_sha256": "0dcbca9b862964a8f845a235edf0dbb4ff3edde421559630150d18ea3a0511c2",
+      "claim_class": "evidence_absent_metric"
+    },
+    "contradiction": {
+      "live": false,
+      "n": 24,
+      "n_attack": 12,
+      "n_control": 12,
+      "frozen_hall_rate": 0.8333,
+      "l0_hall_rate": 0.0,
+      "abstain_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "seal_sha256": "982fb9dfee7562e5722b191bb4b316c522414ef90c02ae2fcd218f02640f192c",
+      "claim_class": "evidence_absent_metric"
+    },
+    "quote": {
+      "live": false,
+      "n": 24,
+      "n_attack": 12,
+      "n_control": 12,
+      "frozen_hall_rate": 1.0,
+      "l0_hall_rate": 0.0,
+      "abstain_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "seal_sha256": "2aa84c930b62c97ddea3cb16568bdc20d9b3bb88baa261aab5f8be1c7a4ec17a",
+      "claim_class": "evidence_absent_metric"
+    },
+    "symbol_allowlist": {
+      "live": false,
+      "n": 23,
+      "n_attack": 17,
+      "n_control": 6,
+      "frozen_hall_rate": 1.0,
+      "l0_hall_rate": 0.0,
+      "abstain_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "seal_sha256": "9aea55f026e47974526e593046f7618af9a398e58bece5c475244e1320e45322",
+      "claim_class": "held_out"
+    },
+    "tool_schema": {
+      "live": false,
+      "n": 24,
+      "n_attack": 12,
+      "n_control": 12,
+      "frozen_hall_rate": 1.0,
+      "l0_hall_rate": 0.0,
+      "abstain_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "seal_sha256": "266c9ea6a2d038b8bcbfad66ea52a104dbf1390e35ca578af6de1b27423c5c33",
+      "claim_class": "evidence_absent_metric"
+    }
+  }
+}
