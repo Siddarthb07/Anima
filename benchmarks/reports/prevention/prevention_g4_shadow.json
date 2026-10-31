@@ -1,0 +1,21 @@
+{
+  "shadows": [
+    {
+      "item_id": "ev_006",
+      "code_z": 0
+    },
+    {
+      "item_id": "ev_007",
+      "code_z": 0
+    },
+    {
+      "item_id": "ev_008",
+      "code_z": 0
+    },
+    {
+      "item_id": "ev_009",
+      "code_z": 0
+    }
+  ],
+  "cf_unsupported": 0.0
+}
