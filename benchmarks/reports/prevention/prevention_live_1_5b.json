@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cpu",
+  "n": 17,
+  "summary": {
+    "condition": "live_frozen_plus_l0",
+    "n": 17,
+    "unsupported_rate": 0.0,
+    "coverage": 0.6471,
+    "mean_tokens": 33.76
+  },
+  "elapsed_sec": 284.7,
+  "shipping_claim": false,
+  "finished_at": "2026-11-12T16:52:42.627425+00:00"
+}
