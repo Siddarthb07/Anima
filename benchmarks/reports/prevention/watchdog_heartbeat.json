@@ -1,0 +1,30 @@
+{
+  "watched_at": "2026-11-12T17:00:11.400337+00:00",
+  "overnight_ok": true,
+  "overnight_error": null,
+  "stages_done": [
+    "pack",
+    "dry_g0",
+    "live_1_5b",
+    "teacher_lora",
+    "gates_g0_g4_dry",
+    "waiver_fleet_live_1_5b"
+  ],
+  "stages_pending": [],
+  "eta": "complete",
+  "heavy_python": [],
+  "findings": [
+    "Live PreventionBench n=17: unsupported_rate=0.0, coverage=0.6471, elapsed_sec=284.7 (L0 post-filter; shipping_claim=false)",
+    "Teacher LoRA: status=peft_missing note=Install peft to train teacher. Scaffold written.",
+    "Dry gates G0\u2013G4: G0=PASS, G1=PASS, G2=PASS, G3a=PASS, G3b=PASS, G4=PASS",
+    "Waiver fleet live: hall_rate=0.5 waiver_rate=0.0385 provocation_hit=0.5 n=26",
+    "Claim sheet: hypernet_eligible=True shipping_claim=False user_visible_correct=False"
+  ],
+  "paths": {
+    "status": "C:\\Users\\siddu\\projects\\Anima\\benchmarks\\reports\\prevention\\overnight_status.json",
+    "live": "C:\\Users\\siddu\\projects\\Anima\\benchmarks\\reports\\prevention\\prevention_live_1_5b.json",
+    "gates": "C:\\Users\\siddu\\projects\\Anima\\benchmarks\\reports\\prevention\\prevention_gates_through_g4.json",
+    "fleet_dir": "C:\\Users\\siddu\\projects\\Anima\\benchmarks\\reports\\waiver_fleet",
+    "morning_report": "C:\\Users\\siddu\\projects\\Anima\\benchmarks\\reports\\prevention\\morning_findings.json"
+  }
+}
