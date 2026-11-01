@@ -1,0 +1,15 @@
+{
+  "hidden_dim": 1536,
+  "k": 16,
+  "rank": 8,
+  "late_layer": 21,
+  "mean_loss": 1.0897,
+  "steps": 35,
+  "finished_at": "2026-11-13T11:48:13.605856+00:00",
+  "support_on_gold": 1.0,
+  "abstain_on_trap": 1.0,
+  "hypernet_ready": true,
+  "path": "C:\\Users\\siddu\\projects\\Anima\\probes\\zoo\\prevention_hypernet\\hypernet_coding_force.pt",
+  "status": "trained",
+  "n_train_items": 6
+}
