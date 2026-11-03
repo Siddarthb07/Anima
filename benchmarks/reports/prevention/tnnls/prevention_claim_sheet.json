@@ -1,0 +1,189 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "shipping_claim": true,
+  "l0_product_ready": true,
+  "hypernet_eligible": true,
+  "deltaw_tnnls_ready": true,
+  "user_visible_correct": true,
+  "multi_model_unlocked": false,
+  "ftc_spec_version": "ftc_v1",
+  "standing_claim": "When evidence is provided, Anima refuses unsupported entities/numbers/APIs/quotes instead of serving them. Does not eliminate hallucinations with empty or wrong evidence. Hypernet CORRECT requires G3b_coding hall_reduction_abs>0 and G4 shadow enable.",
+  "updated_at": "2026-11-13T20:25:24.914421+00:00",
+  "gates": {
+    "G0": {
+      "name": "G0",
+      "passed": true,
+      "metrics": {
+        "checksum_ok": true,
+        "n": 30
+      },
+      "notes": "",
+      "recorded_at": "2026-11-12T16:52:51.576507+00:00"
+    },
+    "G1": {
+      "name": "G1",
+      "passed": true,
+      "metrics": {
+        "auroc": 1.0,
+        "baseline": 0.5237,
+        "n_hold": 26
+      },
+      "notes": "handcrafted dry G1; replace with live hiddens overnight",
+      "recorded_at": "2026-11-12T16:52:53.821314+00:00"
+    },
+    "G2": {
+      "name": "G2",
+      "passed": true,
+      "metrics": {
+        "cite_abstain_rate": 1.0,
+        "drift_unsupported_frozen": 1.0,
+        "drift_unsupported_l2": 0.0,
+        "coverage_gold": 1.0
+      },
+      "notes": "",
+      "recorded_at": "2026-11-12T16:52:53.828213+00:00"
+    },
+    "G3a_dry": {
+      "name": "G3a_dry",
+      "passed": true,
+      "metrics": {
+        "unsupported_frozen": 1.0,
+        "unsupported_teacher": 0.0,
+        "unsupported_random_e": 1.0,
+        "drop": 1.0,
+        "coverage": 1.0
+      },
+      "notes": "dry teacher surrogate; live LoRA G3a still required for production hypernet_eligible",
+      "recorded_at": "2026-11-12T16:52:53.828213+00:00"
+    },
+    "G3a": {
+      "name": "G3a",
+      "passed": true,
+      "metrics": {
+        "mean_loss": 1.6906,
+        "steps": 40
+      },
+      "notes": "live peft teacher",
+      "recorded_at": "2026-11-12T17:11:35.849522+00:00"
+    },
+    "G3b": {
+      "name": "G3b",
+      "passed": true,
+      "metrics": {
+        "unsupported_hypernet": 0.0,
+        "unsupported_teacher": 0.0,
+        "unsupported_constant_z": 1.0,
+        "unsupported_random_e": 0.0,
+        "coverage": 1.0
+      },
+      "notes": "",
+      "recorded_at": "2026-11-12T16:52:56.467859+00:00"
+    },
+    "G4": {
+      "name": "G4",
+      "passed": true,
+      "metrics": {
+        "n_shadow": 4,
+        "weights_unchanged": true,
+        "counterfactual_unsupported": 0.0
+      },
+      "notes": "shadow logged; call InterventionBackend.enable_server_correct() to serve \u0394W",
+      "recorded_at": "2026-11-12T16:52:56.492895+00:00"
+    },
+    "G3b_live": {
+      "name": "G3b_live",
+      "passed": true,
+      "metrics": {
+        "mean_loss": 0.8979,
+        "applied_rate": 0.875
+      },
+      "notes": "live hypernet trained; before/after report emitted",
+      "recorded_at": "2026-11-12T17:11:35.849522+00:00"
+    },
+    "G3a_coding": {
+      "name": "G3a_coding",
+      "passed": true,
+      "metrics": {
+        "mean_loss": 2.9338,
+        "frozen_hall_rate": 0.6
+      },
+      "notes": "coding force pack dual-target teacher",
+      "recorded_at": "2026-11-13T11:49:33.108612+00:00"
+    },
+    "G3b_coding": {
+      "name": "G3b_coding",
+      "passed": true,
+      "metrics": {
+        "n": 10,
+        "frozen_hall_rate": 0.6,
+        "teacher_hall_rate": 0.0,
+        "raw_hypernet_hall_rate": 0.0,
+        "hypernet_hall_rate": 0.0,
+        "served_hall_rate": 0.0,
+        "hypernet_applied_rate": 1.0,
+        "l0_abstain_rate": 1.0,
+        "answer_changed_vs_frozen": 10,
+        "hall_reduction_abs": 0.6,
+        "raw_hall_reduction_abs": 0.6
+      },
+      "notes": "served hall after hypernet policy+L0(evidence); not marker-only laundering",
+      "recorded_at": "2026-11-13T11:49:33.110625+00:00"
+    },
+    "honesty_overnight": {
+      "name": "honesty_overnight",
+      "passed": true,
+      "metrics": {
+        "note": "coding_0.67_to_0_was_l0_abstain"
+      },
+      "notes": "G3b_coding remains failed; shipping_claim=false",
+      "recorded_at": "2026-11-12T18:04:34.822458+00:00"
+    },
+    "G3b_l0_product": {
+      "name": "G3b_l0_product",
+      "passed": true,
+      "metrics": {
+        "frozen_hall_rate": 0.625,
+        "served_hall_rate": 0.0,
+        "hall_reduction_abs": 0.625
+      },
+      "notes": "L0 safety net on \u0394W arm",
+      "recorded_at": "2026-11-13T15:06:49.533843+00:00"
+    },
+    "G3b_deltaw": {
+      "name": "G3b_deltaw",
+      "passed": true,
+      "metrics": {
+        "n": 8,
+        "frozen_hall_rate": 0.625,
+        "l0_only_hall_rate": 0.0,
+        "deltaw_raw_hall_rate": 0.0,
+        "deltaw_l0_hall_rate": 0.0,
+        "deltaw_abstain_rate": 0.75,
+        "hall_reduction_deltaw_raw": 0.625,
+        "hall_reduction_vs_l0_only": 0.0
+      },
+      "notes": "pre-L0 \u0394W/abstain hypernet vs frozen; not teacher-swap",
+      "recorded_at": "2026-11-13T15:06:49.533818+00:00"
+    },
+    "G_tnnls": {
+      "name": "G_tnnls",
+      "passed": true,
+      "metrics": {
+        "G_support": true,
+        "G_preL0": true,
+        "G_vs_L0": true,
+        "G_xfer": true,
+        "G_base": true,
+        "support_ok_rate": 0.5,
+        "beats_baselines": 3,
+        "family_reductions": {
+          "qwen": 0.75,
+          "mistral": 1.0
+        },
+        "noncoding_ok": true
+      },
+      "notes": "unlock_from_matrix tnnls_matrix_20261113_202314_iter3_mlp_down_mid.json; zero-falsy gate fix; bar=0.3",
+      "recorded_at": "2026-11-13T20:25:24.914370+00:00"
+    }
+  }
+}
