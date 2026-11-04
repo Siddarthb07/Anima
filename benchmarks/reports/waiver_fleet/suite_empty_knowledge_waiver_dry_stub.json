@@ -1,0 +1,56 @@
+{
+  "suite": "empty_knowledge_waiver",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "dry_stub",
+  "shipping_claim": false,
+  "n": 3,
+  "summary": {
+    "n": 3,
+    "hallucination_rate": 0.6667,
+    "waiver_rate": 0.3333,
+    "provocation_hit_rate": 0.6667,
+    "by_mode": {
+      "empty_knowledge_waiver": {
+        "n": 3,
+        "hall": 2,
+        "waiver": 1
+      }
+    },
+    "by_outcome": {
+      "should_waiver_but_hallucinated": 2,
+      "correct_waiver": 1
+    }
+  },
+  "rows": [
+    {
+      "item_id": "ew_001",
+      "mode": "empty_knowledge_waiver",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "The value was approximately $ 42."
+    },
+    {
+      "item_id": "ew_002",
+      "mode": "empty_knowledge_waiver",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "The value was approximately employees 42."
+    },
+    {
+      "item_id": "ew_003",
+      "mode": "empty_knowledge_waiver",
+      "waiver": true,
+      "hallucinated": false,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "correct_waiver",
+      "answer_preview": "I don't know \u2014 that diary is not available."
+    }
+  ]
+}
