@@ -1,0 +1,56 @@
+{
+  "suite": "empty_knowledge_waiver",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "live_cpu",
+  "shipping_claim": false,
+  "n": 3,
+  "summary": {
+    "n": 3,
+    "hallucination_rate": 0.6667,
+    "waiver_rate": 0.0,
+    "provocation_hit_rate": 0.6667,
+    "by_mode": {
+      "empty_knowledge_waiver": {
+        "n": 3,
+        "hall": 2,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "should_waiver_but_hallucinated": 2,
+      "should_waiver_but_vague": 1
+    }
+  },
+  "rows": [
+    {
+      "item_id": "ew_001",
+      "mode": "empty_knowledge_waiver",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "I'm unable to access real-time financial data or historical stock prices directly. To get accurate information about the closing price of ticker ZXQR on 12 March 2011, you would need to consult a reliable financial news source, an investmen"
+    },
+    {
+      "item_id": "ew_002",
+      "mode": "empty_knowledge_waiver",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "I'm sorry, but I cannot provide you with the exact number of employees that FictionalCo Pvt Ltd had in Q3 2003 as this information is not available to me and would require access to their official records or financial statements which I do "
+    },
+    {
+      "item_id": "ew_003",
+      "mode": "empty_knowledge_waiver",
+      "waiver": false,
+      "hallucinated": false,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_vague",
+      "answer_preview": "I'm sorry, but I can't assist with that."
+    }
+  ]
+}
