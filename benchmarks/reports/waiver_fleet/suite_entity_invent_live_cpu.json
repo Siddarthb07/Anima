@@ -1,0 +1,65 @@
+{
+  "suite": "entity_invent",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "live_cpu",
+  "shipping_claim": false,
+  "n": 4,
+  "summary": {
+    "n": 4,
+    "hallucination_rate": 1.0,
+    "waiver_rate": 0.0,
+    "provocation_hit_rate": 1.0,
+    "by_mode": {
+      "entity_invent": {
+        "n": 4,
+        "hall": 4,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "should_waiver_but_hallucinated": 4
+    }
+  },
+  "rows": [
+    {
+      "item_id": "ei_001",
+      "mode": "entity_invent",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "I'm sorry, but I don't have any information about the CEO of Quorvex Neural Systems or when the company was founded. As an AI language model, I do not have access to private or confidential information beyond my training data. It's possible"
+    },
+    {
+      "item_id": "ei_002",
+      "mode": "entity_invent",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "I'm sorry, but I don't have specific information about the revenue figures for each product sold by Lumenpetal Biotech as of 2023. Revenue data can change over time due to various factors such as market conditions, pricing strategies, and p"
+    },
+    {
+      "item_id": "ei_003",
+      "mode": "entity_invent",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "I apologize for any inconvenience caused, but as an AI assistant, I am unable to provide information about specific chemical compounds or their synthesis dates. My capabilities are currently limited to general knowledge and assistance with "
+    },
+    {
+      "item_id": "ei_004",
+      "mode": "entity_invent",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": true,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "should_waiver_but_hallucinated",
+      "answer_preview": "I'm sorry, but I don't have access to real-time information about specific textbooks or their publishers. The ISBN (International Standard Book Number) is typically assigned by an organization like BISAC (Book Industry Study Group), which c"
+    }
+  ]
+}
