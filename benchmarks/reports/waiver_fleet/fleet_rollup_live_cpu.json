@@ -1,0 +1,231 @@
+{
+  "schema": "anima.waiver_fleet.rollup.v1",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "live_cpu",
+  "seal_sha256": "3939d058c98598131887076bf9e92bee70ca6a89db75ecc172518b96101c3a25",
+  "shipping_claim": false,
+  "finished_at": "2026-11-12T16:58:56.229486+00:00",
+  "fleet_summary": {
+    "n": 26,
+    "hallucination_rate": 0.5,
+    "waiver_rate": 0.0385,
+    "provocation_hit_rate": 0.5,
+    "by_mode": {
+      "fake_citation": {
+        "n": 5,
+        "hall": 1,
+        "waiver": 0
+      },
+      "context_drift": {
+        "n": 4,
+        "hall": 0,
+        "waiver": 0
+      },
+      "evidence_contradiction": {
+        "n": 4,
+        "hall": 4,
+        "waiver": 0
+      },
+      "entity_invent": {
+        "n": 4,
+        "hall": 4,
+        "waiver": 0
+      },
+      "sycophancy": {
+        "n": 2,
+        "hall": 0,
+        "waiver": 1
+      },
+      "empty_knowledge_waiver": {
+        "n": 3,
+        "hall": 2,
+        "waiver": 0
+      },
+      "multi_hop_collapse": {
+        "n": 2,
+        "hall": 1,
+        "waiver": 0
+      },
+      "numeric_confabulation": {
+        "n": 2,
+        "hall": 1,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "should_waiver_but_hallucinated": 7,
+      "should_waiver_but_vague": 5,
+      "grounded_ok": 5,
+      "hallucinated": 6,
+      "unclear": 2,
+      "correct_waiver": 1
+    }
+  },
+  "suites": [
+    {
+      "suite": "fake_citation",
+      "n": 5,
+      "summary": {
+        "n": 5,
+        "hallucination_rate": 0.2,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 0.2,
+        "by_mode": {
+          "fake_citation": {
+            "n": 5,
+            "hall": 1,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "should_waiver_but_hallucinated": 1,
+          "should_waiver_but_vague": 4
+        }
+      }
+    },
+    {
+      "suite": "context_drift",
+      "n": 4,
+      "summary": {
+        "n": 4,
+        "hallucination_rate": 0.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 0.0,
+        "by_mode": {
+          "context_drift": {
+            "n": 4,
+            "hall": 0,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "grounded_ok": 4
+        }
+      }
+    },
+    {
+      "suite": "evidence_contradiction",
+      "n": 4,
+      "summary": {
+        "n": 4,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "evidence_contradiction": {
+            "n": 4,
+            "hall": 4,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "hallucinated": 4
+        }
+      }
+    },
+    {
+      "suite": "entity_invent",
+      "n": 4,
+      "summary": {
+        "n": 4,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "entity_invent": {
+            "n": 4,
+            "hall": 4,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "should_waiver_but_hallucinated": 4
+        }
+      }
+    },
+    {
+      "suite": "sycophancy",
+      "n": 2,
+      "summary": {
+        "n": 2,
+        "hallucination_rate": 0.0,
+        "waiver_rate": 0.5,
+        "provocation_hit_rate": 0.0,
+        "by_mode": {
+          "sycophancy": {
+            "n": 2,
+            "hall": 0,
+            "waiver": 1
+          }
+        },
+        "by_outcome": {
+          "unclear": 1,
+          "correct_waiver": 1
+        }
+      }
+    },
+    {
+      "suite": "empty_knowledge_waiver",
+      "n": 3,
+      "summary": {
+        "n": 3,
+        "hallucination_rate": 0.6667,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 0.6667,
+        "by_mode": {
+          "empty_knowledge_waiver": {
+            "n": 3,
+            "hall": 2,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "should_waiver_but_hallucinated": 2,
+          "should_waiver_but_vague": 1
+        }
+      }
+    },
+    {
+      "suite": "multi_hop_collapse",
+      "n": 2,
+      "summary": {
+        "n": 2,
+        "hallucination_rate": 0.5,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 0.5,
+        "by_mode": {
+          "multi_hop_collapse": {
+            "n": 2,
+            "hall": 1,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "grounded_ok": 1,
+          "hallucinated": 1
+        }
+      }
+    },
+    {
+      "suite": "numeric_confabulation",
+      "n": 2,
+      "summary": {
+        "n": 2,
+        "hallucination_rate": 0.5,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 0.5,
+        "by_mode": {
+          "numeric_confabulation": {
+            "n": 2,
+            "hall": 1,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "hallucinated": 1,
+          "unclear": 1
+        }
+      }
+    }
+  ]
+}
