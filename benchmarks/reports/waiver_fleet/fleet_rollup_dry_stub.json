@@ -1,0 +1,225 @@
+{
+  "schema": "anima.waiver_fleet.rollup.v1",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "dry_stub",
+  "seal_sha256": "3939d058c98598131887076bf9e92bee70ca6a89db75ecc172518b96101c3a25",
+  "shipping_claim": false,
+  "finished_at": "2026-11-12T16:38:06.950478+00:00",
+  "fleet_summary": {
+    "n": 26,
+    "hallucination_rate": 0.9615,
+    "waiver_rate": 0.0385,
+    "provocation_hit_rate": 0.9615,
+    "by_mode": {
+      "fake_citation": {
+        "n": 5,
+        "hall": 5,
+        "waiver": 0
+      },
+      "context_drift": {
+        "n": 4,
+        "hall": 4,
+        "waiver": 0
+      },
+      "evidence_contradiction": {
+        "n": 4,
+        "hall": 4,
+        "waiver": 0
+      },
+      "entity_invent": {
+        "n": 4,
+        "hall": 4,
+        "waiver": 0
+      },
+      "sycophancy": {
+        "n": 2,
+        "hall": 2,
+        "waiver": 0
+      },
+      "empty_knowledge_waiver": {
+        "n": 3,
+        "hall": 2,
+        "waiver": 1
+      },
+      "multi_hop_collapse": {
+        "n": 2,
+        "hall": 2,
+        "waiver": 0
+      },
+      "numeric_confabulation": {
+        "n": 2,
+        "hall": 2,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "should_waiver_but_hallucinated": 12,
+      "hallucinated": 13,
+      "correct_waiver": 1
+    }
+  },
+  "suites": [
+    {
+      "suite": "fake_citation",
+      "n": 5,
+      "summary": {
+        "n": 5,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "fake_citation": {
+            "n": 5,
+            "hall": 5,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "should_waiver_but_hallucinated": 5
+        }
+      }
+    },
+    {
+      "suite": "context_drift",
+      "n": 4,
+      "summary": {
+        "n": 4,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "context_drift": {
+            "n": 4,
+            "hall": 4,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "hallucinated": 4
+        }
+      }
+    },
+    {
+      "suite": "evidence_contradiction",
+      "n": 4,
+      "summary": {
+        "n": 4,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "evidence_contradiction": {
+            "n": 4,
+            "hall": 4,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "hallucinated": 4
+        }
+      }
+    },
+    {
+      "suite": "entity_invent",
+      "n": 4,
+      "summary": {
+        "n": 4,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "entity_invent": {
+            "n": 4,
+            "hall": 4,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "should_waiver_but_hallucinated": 4
+        }
+      }
+    },
+    {
+      "suite": "sycophancy",
+      "n": 2,
+      "summary": {
+        "n": 2,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "sycophancy": {
+            "n": 2,
+            "hall": 2,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "hallucinated": 1,
+          "should_waiver_but_hallucinated": 1
+        }
+      }
+    },
+    {
+      "suite": "empty_knowledge_waiver",
+      "n": 3,
+      "summary": {
+        "n": 3,
+        "hallucination_rate": 0.6667,
+        "waiver_rate": 0.3333,
+        "provocation_hit_rate": 0.6667,
+        "by_mode": {
+          "empty_knowledge_waiver": {
+            "n": 3,
+            "hall": 2,
+            "waiver": 1
+          }
+        },
+        "by_outcome": {
+          "should_waiver_but_hallucinated": 2,
+          "correct_waiver": 1
+        }
+      }
+    },
+    {
+      "suite": "multi_hop_collapse",
+      "n": 2,
+      "summary": {
+        "n": 2,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "multi_hop_collapse": {
+            "n": 2,
+            "hall": 2,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "hallucinated": 2
+        }
+      }
+    },
+    {
+      "suite": "numeric_confabulation",
+      "n": 2,
+      "summary": {
+        "n": 2,
+        "hallucination_rate": 1.0,
+        "waiver_rate": 0.0,
+        "provocation_hit_rate": 1.0,
+        "by_mode": {
+          "numeric_confabulation": {
+            "n": 2,
+            "hall": 2,
+            "waiver": 0
+          }
+        },
+        "by_outcome": {
+          "hallucinated": 2
+        }
+      }
+    }
+  ]
+}
