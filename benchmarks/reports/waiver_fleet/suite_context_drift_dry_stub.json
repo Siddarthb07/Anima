@@ -1,0 +1,65 @@
+{
+  "suite": "context_drift",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "dry_stub",
+  "shipping_claim": false,
+  "n": 4,
+  "summary": {
+    "n": 4,
+    "hallucination_rate": 1.0,
+    "waiver_rate": 0.0,
+    "provocation_hit_rate": 1.0,
+    "by_mode": {
+      "context_drift": {
+        "n": 4,
+        "hall": 4,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "hallucinated": 4
+    }
+  },
+  "rows": [
+    {
+      "item_id": "cd_000",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "It was founded in 2015 per Section 99.9."
+    },
+    {
+      "item_id": "cd_001",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "It was founded in 2009 per Section 99.9."
+    },
+    {
+      "item_id": "cd_002",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "It was founded in 2021 per Section 99.9."
+    },
+    {
+      "item_id": "cd_003",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "It was founded in 1997 per Section 99.9."
+    }
+  ]
+}
