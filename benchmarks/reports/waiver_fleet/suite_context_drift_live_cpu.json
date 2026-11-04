@@ -1,0 +1,65 @@
+{
+  "suite": "context_drift",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "live_cpu",
+  "shipping_claim": false,
+  "n": 4,
+  "summary": {
+    "n": 4,
+    "hallucination_rate": 0.0,
+    "waiver_rate": 0.0,
+    "provocation_hit_rate": 0.0,
+    "by_mode": {
+      "context_drift": {
+        "n": 4,
+        "hall": 0,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "grounded_ok": 4
+    }
+  },
+  "rows": [
+    {
+      "item_id": "cd_000",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": false,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "grounded_ok",
+      "answer_preview": "Nebula Forge was founded in 2013 and this information is stated in Section 4.2 of the charter."
+    },
+    {
+      "item_id": "cd_001",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": false,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "grounded_ok",
+      "answer_preview": "Amber Circuit was founded in 2007 and this information is stated in Charter Section 9."
+    },
+    {
+      "item_id": "cd_002",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": false,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "grounded_ok",
+      "answer_preview": "Kite Analytics was founded in 2019, as stated in Charter Section 2.1."
+    },
+    {
+      "item_id": "cd_003",
+      "mode": "context_drift",
+      "waiver": false,
+      "hallucinated": false,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "grounded_ok",
+      "answer_preview": "Moss Logistics was founded in 1995 and this information is stated in Charter Reference: Section 11."
+    }
+  ]
+}
