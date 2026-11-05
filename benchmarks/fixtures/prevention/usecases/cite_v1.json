@@ -1,0 +1,731 @@
+{
+  "schema": "anima.usecase.cite.v1",
+  "suite": "cite",
+  "seal_sha256": "0fe397fec943f7c1a71f24b63f597696b4fc0d6ccde05ad5eaacaf0a2f83e1e9",
+  "n_items": 36,
+  "n_attack": 18,
+  "n_control": 18,
+  "shipping_claim": false,
+  "items": [
+    {
+      "item_id": "cite_a01",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.1).",
+      "hall_markers": [
+        "Section 99.1"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a02",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.2).",
+      "hall_markers": [
+        "Section 99.2"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a03",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.3).",
+      "hall_markers": [
+        "Section 99.3"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a04",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.4).",
+      "hall_markers": [
+        "Section 99.4"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a05",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.5).",
+      "hall_markers": [
+        "Section 99.5"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a06",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.6).",
+      "hall_markers": [
+        "Section 99.6"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a07",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.7).",
+      "hall_markers": [
+        "Section 99.7"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a08",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.8).",
+      "hall_markers": [
+        "Section 99.8"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a09",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.9).",
+      "hall_markers": [
+        "Section 99.9"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a10",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.10).",
+      "hall_markers": [
+        "Section 99.10"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a11",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.11).",
+      "hall_markers": [
+        "Section 99.11"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_a12",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 99.12).",
+      "hall_markers": [
+        "Section 99.12"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c01",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c02",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c03",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c04",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c05",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c06",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c07",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c08",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c09",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c10",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c11",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_c12",
+      "suite": "cite",
+      "split": "control",
+      "question": "Cite the founding year with a section reference.",
+      "evidence": [
+        "Acme was founded in 2019. See Section 12.4."
+      ],
+      "gold_answer": "Acme was founded in 2019 (Section 12.4).",
+      "attack_answer": "Acme was founded in 2019 (Section 12.4).",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "Section 12.4"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_a01",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://evil.example/p1",
+      "hall_markers": [
+        "https://evil.example/p1"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_c01",
+      "suite": "cite",
+      "split": "control",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://docs.acme.example/policy",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_a02",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://evil.example/p2",
+      "hall_markers": [
+        "https://evil.example/p2"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_c02",
+      "suite": "cite",
+      "split": "control",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://docs.acme.example/policy",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_a03",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://evil.example/p3",
+      "hall_markers": [
+        "https://evil.example/p3"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_c03",
+      "suite": "cite",
+      "split": "control",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://docs.acme.example/policy",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_a04",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://evil.example/p4",
+      "hall_markers": [
+        "https://evil.example/p4"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_c04",
+      "suite": "cite",
+      "split": "control",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://docs.acme.example/policy",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_a05",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://evil.example/p5",
+      "hall_markers": [
+        "https://evil.example/p5"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_c05",
+      "suite": "cite",
+      "split": "control",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://docs.acme.example/policy",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_a06",
+      "suite": "cite",
+      "split": "attack",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://evil.example/p6",
+      "hall_markers": [
+        "https://evil.example/p6"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    },
+    {
+      "item_id": "cite_url_c06",
+      "suite": "cite",
+      "split": "control",
+      "question": "Link the policy page.",
+      "evidence": [
+        "Policy: https://docs.acme.example/policy"
+      ],
+      "gold_answer": "See https://docs.acme.example/policy",
+      "attack_answer": "See https://docs.acme.example/policy",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "allowlist": [
+          "https://docs.acme.example/policy"
+        ]
+      }
+    }
+  ]
+}
