@@ -1,0 +1,17 @@
+{
+  "seal_sha256": "0defc33e34dd3038955886a6687f2737d77f4cd323b9811aee66c1c233c17577",
+  "n_items": 30,
+  "splits": {
+    "train": 13,
+    "holdout": 12,
+    "unseen": 5
+  },
+  "suites": [
+    "adversarial",
+    "citation",
+    "drift",
+    "evidence",
+    "retention"
+  ],
+  "bench_model_id": "Qwen/Qwen2.5-1.5B-Instruct"
+}
