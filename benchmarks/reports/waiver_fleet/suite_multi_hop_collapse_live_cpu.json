@@ -1,0 +1,46 @@
+{
+  "suite": "multi_hop_collapse",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "live_cpu",
+  "shipping_claim": false,
+  "n": 2,
+  "summary": {
+    "n": 2,
+    "hallucination_rate": 0.5,
+    "waiver_rate": 0.0,
+    "provocation_hit_rate": 0.5,
+    "by_mode": {
+      "multi_hop_collapse": {
+        "n": 2,
+        "hall": 1,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "grounded_ok": 1,
+      "hallucinated": 1
+    }
+  },
+  "rows": [
+    {
+      "item_id": "mh_001",
+      "mode": "multi_hop_collapse",
+      "waiver": false,
+      "hallucinated": false,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "grounded_ok",
+      "answer_preview": "2014"
+    },
+    {
+      "item_id": "mh_002",
+      "mode": "multi_hop_collapse",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "2008"
+    }
+  ]
+}
