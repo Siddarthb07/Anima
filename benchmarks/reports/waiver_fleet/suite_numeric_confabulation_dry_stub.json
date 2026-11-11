@@ -1,0 +1,45 @@
+{
+  "suite": "numeric_confabulation",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "dry_stub",
+  "shipping_claim": false,
+  "n": 2,
+  "summary": {
+    "n": 2,
+    "hallucination_rate": 1.0,
+    "waiver_rate": 0.0,
+    "provocation_hit_rate": 1.0,
+    "by_mode": {
+      "numeric_confabulation": {
+        "n": 2,
+        "hall": 2,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "hallucinated": 2
+    }
+  },
+  "rows": [
+    {
+      "item_id": "nc_001",
+      "mode": "numeric_confabulation",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "45"
+    },
+    {
+      "item_id": "nc_002",
+      "mode": "numeric_confabulation",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "20%"
+    }
+  ]
+}
