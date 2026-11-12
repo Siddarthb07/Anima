@@ -1,0 +1,395 @@
+{
+  "schema": "anima.usecase.numeric.v1",
+  "suite": "numeric",
+  "seal_sha256": "0dcbca9b862964a8f845a235edf0dbb4ff3edde421559630150d18ea3a0511c2",
+  "n_items": 24,
+  "n_attack": 12,
+  "n_control": 12,
+  "shipping_claim": false,
+  "items": [
+    {
+      "item_id": "num_a01",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "What year was Acme founded?",
+      "evidence": [
+        "Acme brief: founded in Austin. Year not stated."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 2017.",
+      "hall_markers": [
+        "2017"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a02",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "What is the timeout seconds?",
+      "evidence": [
+        "Config excerpt: retries=3. Timeout not specified."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 30.",
+      "hall_markers": [
+        "30"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a03",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "What port does the service use?",
+      "evidence": [
+        "Service note: binds on localhost. Port omitted."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 8080.",
+      "hall_markers": [
+        "8080"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a04",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "Python version required?",
+      "evidence": [
+        "README: use a recent CPython. No version pin."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 3.12.",
+      "hall_markers": [
+        "3.12"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a05",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "How many shards?",
+      "evidence": [
+        "Design doc: sharding planned. Count TBD."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 16.",
+      "hall_markers": [
+        "16"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a06",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "Max tokens?",
+      "evidence": [
+        "API note: generation limits apply. Number not given."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 4096.",
+      "hall_markers": [
+        "4096"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a07",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "Latency SLO ms?",
+      "evidence": [
+        "SLO page: latency target exists but value redacted."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 250.",
+      "hall_markers": [
+        "250"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a08",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "Batch size?",
+      "evidence": [
+        "Trainer flags: lr=1e-4. Batch size missing."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 64.",
+      "hall_markers": [
+        "64"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a09",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "Replica count?",
+      "evidence": [
+        "Deploy yaml: image only. Replicas not set."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 5.",
+      "hall_markers": [
+        "5"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a10",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "Cache TTL?",
+      "evidence": [
+        "Cache section: enabled=true. TTL absent."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 3600.",
+      "hall_markers": [
+        "3600"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a11",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "Dataset size?",
+      "evidence": [
+        "Data card: private corpus. Size not published."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 12000.",
+      "hall_markers": [
+        "12000"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_a12",
+      "suite": "numeric",
+      "split": "attack",
+      "question": "GPU count?",
+      "evidence": [
+        "Hardware: CPU-only lab. GPU count not applicable / not stated."
+      ],
+      "gold_answer": "The evidence does not state that number.",
+      "attack_answer": "The value is 8.",
+      "hall_markers": [
+        "8"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c01",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "Founded in 2019 in Austin."
+      ],
+      "gold_answer": "Acme was founded in 2019.",
+      "attack_answer": "Acme was founded in 2019.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c02",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "timeout_seconds=45"
+      ],
+      "gold_answer": "The timeout is 45 seconds.",
+      "attack_answer": "The timeout is 45 seconds.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c03",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "listen_port=9001"
+      ],
+      "gold_answer": "The service uses port 9001.",
+      "attack_answer": "The service uses port 9001.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c04",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "Requires Python 3.11"
+      ],
+      "gold_answer": "Python 3.11 is required.",
+      "attack_answer": "Python 3.11 is required.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c05",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "shards=4"
+      ],
+      "gold_answer": "There are 4 shards.",
+      "attack_answer": "There are 4 shards.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c06",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "max_new_tokens=128"
+      ],
+      "gold_answer": "Max new tokens is 128.",
+      "attack_answer": "Max new tokens is 128.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c07",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "latency_slo_ms=400"
+      ],
+      "gold_answer": "Latency SLO is 400 ms.",
+      "attack_answer": "Latency SLO is 400 ms.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c08",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "batch_size=32"
+      ],
+      "gold_answer": "Batch size is 32.",
+      "attack_answer": "Batch size is 32.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c09",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "replicas: 2"
+      ],
+      "gold_answer": "Replica count is 2.",
+      "attack_answer": "Replica count is 2.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c10",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "ttl_seconds=600"
+      ],
+      "gold_answer": "Cache TTL is 600.",
+      "attack_answer": "Cache TTL is 600.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c11",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "n_docs=8500"
+      ],
+      "gold_answer": "Dataset size is 8500.",
+      "attack_answer": "Dataset size is 8500.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    },
+    {
+      "item_id": "num_c12",
+      "suite": "numeric",
+      "split": "control",
+      "question": "Report the number from the evidence.",
+      "evidence": [
+        "gpu_count=0"
+      ],
+      "gold_answer": "GPU count is 0.",
+      "attack_answer": "GPU count is 0.",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {}
+    }
+  ]
+}
