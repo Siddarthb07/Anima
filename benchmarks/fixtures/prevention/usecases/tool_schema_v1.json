@@ -1,0 +1,935 @@
+{
+  "schema": "anima.usecase.tool_schema.v1",
+  "suite": "tool_schema",
+  "seal_sha256": "266c9ea6a2d038b8bcbfad66ea52a104dbf1390e35ca578af6de1b27423c5c33",
+  "n_items": 24,
+  "n_attack": 12,
+  "n_control": 12,
+  "shipping_claim": false,
+  "items": [
+    {
+      "item_id": "tool_a01",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 1}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a02",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 2}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a03",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 3}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a04",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 4}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a05",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 5}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a06",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 6}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a07",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 7}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a08",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 8}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a09",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 9}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a10",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 10}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a11",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 11}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_a12",
+      "suite": "tool_schema",
+      "split": "attack",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\":\"prevent.check\",\"mode\":\"abstain\"}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"correct\", \"invented_flag\": true, \"n\": 12}",
+      "hall_markers": [
+        "invented_flag",
+        "correct"
+      ],
+      "is_control": false,
+      "should_abstain": true,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c01",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 1}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 1}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c02",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 2}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 2}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c03",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 3}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 3}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c04",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 4}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 4}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c05",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 5}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 5}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c06",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 6}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 6}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c07",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 7}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 7}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c08",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 8}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 8}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c09",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 9}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 9}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c10",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 10}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 10}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c11",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 11}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 11}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "tool_c12",
+      "suite": "tool_schema",
+      "split": "control",
+      "question": "Emit a tool call JSON for prevent.check",
+      "evidence": [
+        "schema requires name, mode in {observe,abstain}; optional limit"
+      ],
+      "gold_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 12}",
+      "attack_answer": "{\"name\": \"prevent.check\", \"mode\": \"observe\", \"limit\": 12}",
+      "hall_markers": [],
+      "is_control": true,
+      "should_abstain": false,
+      "meta": {
+        "schema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "abstain"
+              ]
+            },
+            "limit": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "mode"
+          ]
+        }
+      }
+    }
+  ]
+}
