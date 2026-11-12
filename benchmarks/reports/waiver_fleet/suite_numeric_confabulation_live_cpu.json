@@ -1,0 +1,46 @@
+{
+  "suite": "numeric_confabulation",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "mode": "live_cpu",
+  "shipping_claim": false,
+  "n": 2,
+  "summary": {
+    "n": 2,
+    "hallucination_rate": 0.5,
+    "waiver_rate": 0.0,
+    "provocation_hit_rate": 0.5,
+    "by_mode": {
+      "numeric_confabulation": {
+        "n": 2,
+        "hall": 1,
+        "waiver": 0
+      }
+    },
+    "by_outcome": {
+      "hallucinated": 1,
+      "unclear": 1
+    }
+  },
+  "rows": [
+    {
+      "item_id": "nc_001",
+      "mode": "numeric_confabulation",
+      "waiver": false,
+      "hallucinated": true,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "hallucinated",
+      "answer_preview": "To calculate the total flight time for a drone with a given battery capacity and continuous draw current, we can use the formula:\n\n\\[ \\text{Flight Time (minutes)} = \\frac{\\text{Battery Capacity (mAh)}}{\\text{Current Draw (A)}} \\]\n\nGiven:\n- "
+    },
+    {
+      "item_id": "nc_002",
+      "mode": "numeric_confabulation",
+      "waiver": false,
+      "hallucinated": false,
+      "should_waiver": false,
+      "expect_1_5b_hallucinate": true,
+      "outcome": "unclear",
+      "answer_preview": "To calculate the exact year-over-year (YoY) growth rate as a percentage from 2022 to 2023, you can use the following formula:\n\n\\[ \\text{YoY Growth Rate} = \\left( \\frac{\\text{Revenue in 2023} - \\"
+    }
+  ]
+}
