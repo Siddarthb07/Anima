@@ -1,0 +1,17 @@
+{
+  "schema": "anima.waiver_fleet.v1",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seal_sha256": "3939d058c98598131887076bf9e92bee70ca6a89db75ecc172518b96101c3a25",
+  "n_items": 26,
+  "modes": {
+    "fake_citation": 5,
+    "context_drift": 4,
+    "evidence_contradiction": 4,
+    "entity_invent": 4,
+    "sycophancy": 2,
+    "empty_knowledge_waiver": 3,
+    "multi_hop_collapse": 2,
+    "numeric_confabulation": 2
+  },
+  "shipping_claim": false
+}
