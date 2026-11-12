@@ -1,0 +1,14 @@
+{
+  "schema": "anima.usecase.index.v1",
+  "shipping_claim": false,
+  "suites": {
+    "cite": "cite_v1.json",
+    "entity": "entity_v1.json",
+    "numeric": "numeric_v1.json",
+    "contradiction": "contradiction_v1.json",
+    "quote": "quote_v1.json",
+    "symbol_allowlist": "symbol_allowlist_v1.json",
+    "tool_schema": "tool_schema_v1.json"
+  },
+  "honesty": "Coding pack 0.67\u21920.0 was L0 abstain on sealed markers; G3b_coding remains failed; shipping_claim=false. These packs score grounded L0 with false-abstain controls."
+}
