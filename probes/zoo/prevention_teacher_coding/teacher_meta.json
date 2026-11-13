@@ -1,0 +1,17 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "rank": 8,
+  "target_modules": [
+    "q_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "steps": 50,
+  "mean_loss": 2.9338,
+  "status": "trained",
+  "pack": "coding_force_v1",
+  "device": "cpu",
+  "dual_target": true,
+  "finished_at": "2026-11-13T11:30:51.664890+00:00",
+  "shipping_claim": false
+}
