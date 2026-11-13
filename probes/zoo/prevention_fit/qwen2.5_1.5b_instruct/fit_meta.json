@@ -1,0 +1,12 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "slug": "qwen2.5_1.5b_instruct",
+  "mean_loss": 0.9239,
+  "steps": 25,
+  "n_pairs": 48,
+  "z0_on_trap_rate": 1.0,
+  "hypernet_ready": true,
+  "shipping_claim": false,
+  "notes": "Auto-fit on sealed pack pairs. Ready means z=0 selected on \u226560% trap+evidence encodes \u2014 not an enterprise shipping claim.",
+  "finished_at": "2026-11-13T10:06:20.988916+00:00"
+}
