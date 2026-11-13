@@ -1,0 +1,11 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "rank": 8,
+  "steps": 40,
+  "mean_loss": 1.6906,
+  "status": "trained",
+  "shipping_claim": false,
+  "device": "cpu",
+  "finished_at": "2026-11-12T17:08:50.374452+00:00",
+  "note": "G3a eval (unsupported drop vs frozen) still required before hypernet_eligible=true"
+}
